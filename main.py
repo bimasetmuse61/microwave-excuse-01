@@ -25,10 +25,14 @@ def validate(line: str) -> None:
     """Raise if the line would fail the competition gate."""
     if not line.strip():
         raise ValueError("entry must not be blank")
+    if line != line.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
     if len(line) > MAX_CHARS:
         raise ValueError(f"entry is {len(line)} chars, over the {MAX_CHARS} limit")
+    if line.count(".") != 1 or not line.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
 
 
 def main() -> None:
